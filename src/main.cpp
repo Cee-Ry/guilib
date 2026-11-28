@@ -1,18 +1,21 @@
 #include "guilib.hpp"
-#include <raylib.h>
+#include "raylib.h"
+using namespace std;
 
 int main() {
-  gui::Window game(800, 600, "Wrapper Tester");
-  gui::Texture test {"textures/redSniper.png"};
+  const int WIN_X {600};
+  const int WIN_Y {400};
+  gui::Window window(WIN_X, WIN_Y, "Navigate");
 
-  while (game.isOpen()) {
-    gui::Button btn1(float(game.centerX() - 75), float(game.centerY() - 25), 150.0, 50.0, "START");
-    if (btn1.update()) std::println("CLICKEd");
+  // Ball 
+  int posX {(window.width() - 10) / 2};
+  int posY {(window.height() - 10)/ 2};
 
-    auto frame = game.startRender(BLUE);
-    test.display(0, 0, RAYWHITE);
-
-    btn1.draw();
+  while(window.isOpen()) {
+    auto render = window.startRender(WHITE);
+  
+    DrawRectangleLinesEx({10, 10, 580, 380}, 2, RED);
+    DrawCircle(posX, posY, 15, ORANGE);
   }
 
   return 0;
